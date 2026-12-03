@@ -1,0 +1,13 @@
+{
+  "name": "ritim",
+  "private": true,
+  "version": "1.0.0",
+  "description": "YouTube Music için hafif, eklentili masaüstü istemcisi (Rust + Tauri v2)",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

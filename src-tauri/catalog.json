@@ -1,0 +1,1565 @@
+[
+  {
+    "id": "do-not-track",
+    "name": "Reklam ve izleme engelleyici",
+    "category": "Reklam ve gizlilik",
+    "side": "both",
+    "restart": true,
+    "enabled": true,
+    "description": "Ses ve video reklamlarını oynatıcı yanıtından ayıklar, reklam ve izleme alan adlarını ağ seviyesinde engeller.",
+    "options": [
+      {
+        "key": "pruneAds",
+        "label": "Oynatıcı yanıtından reklamları ayıkla",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "blockNetwork",
+        "label": "Reklam/izleme alan adlarını engelle (yeniden başlatma gerekir)",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "blockStats",
+        "label": "İzleme ve istatistik isteklerini engelle",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "ad-speedup",
+    "name": "Reklam hızlandırıcı",
+    "category": "Reklam ve gizlilik",
+    "side": "web",
+    "restart": false,
+    "enabled": true,
+    "description": "Engelleyiciden yine de bir reklam sızarsa sesi kapatır ve 16 kat hızda geçirir, atlanabiliyorsa atlar.",
+    "options": []
+  },
+  {
+    "id": "no-google-login",
+    "name": "Google giriş düğmelerini gizle",
+    "category": "Reklam ve gizlilik",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Arayüzdeki Google ile giriş düğmelerini ve bağlantılarını kaldırır.",
+    "options": []
+  },
+  {
+    "id": "bypass-age-restrictions",
+    "name": "Yaş doğrulamasını atla",
+    "category": "Reklam ve gizlilik",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Yaş doğrulaması isteyen şarkılarda çıkan doğrulama ekranını kapatıp oynatmayı yeniden dener (her şarkıda çalışmayabilir).",
+    "options": []
+  },
+  {
+    "id": "equalizer",
+    "name": "Ekolayzır",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "10 bantlı ekolayzır ve hazır ayarlar.",
+    "options": [
+      {
+        "key": "preset",
+        "label": "Hazır ayar",
+        "type": "select",
+        "default": "flat",
+        "options": [
+          {
+            "value": "flat",
+            "label": "Düz"
+          },
+          {
+            "value": "bass",
+            "label": "Bas güçlendirme"
+          },
+          {
+            "value": "treble",
+            "label": "Tiz güçlendirme"
+          },
+          {
+            "value": "vocal",
+            "label": "Vokal"
+          },
+          {
+            "value": "rock",
+            "label": "Rock"
+          },
+          {
+            "value": "pop",
+            "label": "Pop"
+          },
+          {
+            "value": "electronic",
+            "label": "Elektronik"
+          },
+          {
+            "value": "custom",
+            "label": "Özel (aşağıdaki bantlar)"
+          }
+        ]
+      },
+      {
+        "key": "b32",
+        "label": "32 Hz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b64",
+        "label": "64 Hz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b125",
+        "label": "125 Hz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b250",
+        "label": "250 Hz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b500",
+        "label": "500 Hz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b1k",
+        "label": "1 kHz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b2k",
+        "label": "2 kHz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b4k",
+        "label": "4 kHz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b8k",
+        "label": "8 kHz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "b16k",
+        "label": "16 kHz",
+        "type": "range",
+        "default": 0,
+        "min": -12,
+        "max": 12,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "id": "audio-compressor",
+    "name": "Ses sıkıştırıcı",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Yüksek kısımları kısar, alçak kısımları yükseltir; şarkılar arasındaki ses farkını azaltır.",
+    "options": [
+      {
+        "key": "threshold",
+        "label": "Eşik (dB)",
+        "type": "range",
+        "default": -50,
+        "min": -100,
+        "max": 0,
+        "step": 1
+      },
+      {
+        "key": "ratio",
+        "label": "Oran",
+        "type": "range",
+        "default": 12,
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "key": "knee",
+        "label": "Diz (dB)",
+        "type": "range",
+        "default": 40,
+        "min": 0,
+        "max": 40,
+        "step": 1
+      },
+      {
+        "key": "attack",
+        "label": "Atak (sn)",
+        "type": "range",
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "key": "release",
+        "label": "Bırakma (sn)",
+        "type": "range",
+        "default": 0.25,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ]
+  },
+  {
+    "id": "crossfade",
+    "name": "Geçiş efekti (crossfade)",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Şarkılar arasında yumuşak geçiş. Gerçek modda biten şarkı arka planda kısılırken yenisi başlar (iki şarkı üst üste biner).",
+    "options": [
+      {
+        "key": "mode",
+        "label": "Geçiş türü",
+        "type": "select",
+        "default": "true",
+        "options": [
+          {
+            "value": "true",
+            "label": "Gerçek geçiş (üst üste biner)"
+          },
+          {
+            "value": "fade",
+            "label": "Sadece kıs / aç"
+          }
+        ]
+      },
+      {
+        "key": "fadeOut",
+        "label": "Kısılma süresi (sn)",
+        "type": "range",
+        "default": 5,
+        "min": 1,
+        "max": 15,
+        "step": 0.5
+      },
+      {
+        "key": "fadeIn",
+        "label": "Açılma süresi (sn)",
+        "type": "range",
+        "default": 3,
+        "min": 0,
+        "max": 15,
+        "step": 0.5
+      },
+      {
+        "key": "curve",
+        "label": "Eğri",
+        "type": "select",
+        "default": "logarithmic",
+        "options": [
+          {
+            "value": "linear",
+            "label": "Doğrusal"
+          },
+          {
+            "value": "logarithmic",
+            "label": "Logaritmik"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skip-silences",
+    "name": "Sessiz kısımları atla",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Şarkı başındaki ve içindeki uzun sessizlikleri otomatik atlar.",
+    "options": [
+      {
+        "key": "onlySkipBeginning",
+        "label": "Sadece şarkı başındaki sessizliği atla",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "minSilence",
+        "label": "En az sessizlik süresi (sn)",
+        "type": "range",
+        "default": 1.5,
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5
+      }
+    ]
+  },
+  {
+    "id": "exponential-volume",
+    "name": "Üstel ses ayarı",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Ses çubuğunu üstel yapar; düşük seviyeleri seçmek kolaylaşır.",
+    "options": []
+  },
+  {
+    "id": "precise-volume",
+    "name": "Hassas ses kontrolü",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": true,
+    "description": "Fare tekerleği ve ok tuşlarıyla hassas ses ayarı, ekranda ses göstergesi.",
+    "options": [
+      {
+        "key": "steps",
+        "label": "Adım (%)",
+        "type": "range",
+        "default": 2,
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "key": "arrowsShortcut",
+        "label": "Yukarı/aşağı ok tuşlarıyla ses ayarı",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "showHud",
+        "label": "Ekranda ses göstergesi",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "custom-output-device",
+    "name": "Ses çıkış cihazı",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Müziği seçtiğin ses cihazından çalar (oynatıcı çubuğuna cihaz seçici ekler).",
+    "options": [
+      {
+        "key": "deviceLabel",
+        "label": "Cihaz adı (boş = varsayılan)",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "id": "visualizer",
+    "name": "Görselleştirici",
+    "category": "Ses",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Albüm kapağının üzerinde müziğe göre hareket eden görselleştirici.",
+    "options": [
+      {
+        "key": "style",
+        "label": "Stil",
+        "type": "select",
+        "default": "bars",
+        "options": [
+          {
+            "value": "bars",
+            "label": "Çubuklar"
+          },
+          {
+            "value": "wave",
+            "label": "Dalga"
+          },
+          {
+            "value": "circle",
+            "label": "Daire"
+          }
+        ]
+      },
+      {
+        "key": "color",
+        "label": "Renk (boş = albüm rengi)",
+        "type": "color",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "id": "playback-speed",
+    "name": "Çalma hızı",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Oynatıcı çubuğuna çalma hızı kaydırıcısı ekler.",
+    "options": [
+      {
+        "key": "speed",
+        "label": "Hız",
+        "type": "range",
+        "default": 1,
+        "min": 0.25,
+        "max": 3,
+        "step": 0.05
+      },
+      {
+        "key": "preservePitch",
+        "label": "Ses perdesini koru",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "skip-disliked-songs",
+    "name": "Beğenilmeyenleri atla",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Beğenmediğin (👎) şarkılar çalmaya başlayınca otomatik geçer.",
+    "options": []
+  },
+  {
+    "id": "disable-autoplay",
+    "name": "Otomatik oynatmayı kapat",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Şarkılar duraklatılmış halde başlar.",
+    "options": [
+      {
+        "key": "applyOnce",
+        "label": "Sadece uygulama açılışında uygula",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "quality-changer",
+    "name": "Video kalitesi",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Video kalitesini seçmek için oynatıcıya düğme ekler ve varsayılan kaliteyi uygular.",
+    "options": [
+      {
+        "key": "quality",
+        "label": "Varsayılan kalite",
+        "type": "select",
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Otomatik"
+          },
+          {
+            "value": "hd1080",
+            "label": "1080p"
+          },
+          {
+            "value": "hd720",
+            "label": "720p"
+          },
+          {
+            "value": "large",
+            "label": "480p"
+          },
+          {
+            "value": "medium",
+            "label": "360p"
+          },
+          {
+            "value": "small",
+            "label": "240p"
+          },
+          {
+            "value": "tiny",
+            "label": "144p"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "captions-selector",
+    "name": "Altyazı seçici",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Videolarda altyazı dilini seçmek için düğme ekler.",
+    "options": [
+      {
+        "key": "autoload",
+        "label": "Altyazıları otomatik aç",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "language",
+        "label": "Tercih edilen dil kodu (ör. tr)",
+        "type": "text",
+        "default": "tr"
+      }
+    ]
+  },
+  {
+    "id": "video-toggle",
+    "name": "Video / şarkı geçişi",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Video ve şarkı modu arasında geçiş düğmesi ekler; istersen video sekmesini tamamen kaldırır.",
+    "options": [
+      {
+        "key": "mode",
+        "label": "Mod",
+        "type": "select",
+        "default": "button",
+        "options": [
+          {
+            "value": "button",
+            "label": "Geçiş düğmesi ekle"
+          },
+          {
+            "value": "hide",
+            "label": "Videoyu tamamen gizle"
+          }
+        ]
+      },
+      {
+        "key": "startWithSong",
+        "label": "Şarkı modunda başla",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "sponsorblock",
+    "name": "SponsorBlock",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Klip içindeki müzik dışı kısımları (giriş, çıkış, sponsor) topluluk verisiyle otomatik atlar.",
+    "options": [
+      {
+        "key": "music_offtopic",
+        "label": "Müzik dışı kısımlar",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "sponsor",
+        "label": "Sponsor",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "intro",
+        "label": "Giriş",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "outro",
+        "label": "Bitiş",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "selfpromo",
+        "label": "Kendi tanıtımı",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "unobtrusive-player",
+    "name": "Göze batmayan oynatıcı",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Bir şarkıyı çalınca oynatıcı sayfası kendiliğinden açılmaz.",
+    "options": []
+  },
+  {
+    "id": "album-actions",
+    "name": "Albüm işlemleri",
+    "category": "Çalma",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Albüm ve çalma listelerine tüm şarkıları tek tıkla beğenme/beğenmeme düğmeleri ekler.",
+    "options": []
+  },
+  {
+    "id": "synced-lyrics",
+    "name": "Senkron şarkı sözleri",
+    "category": "Şarkı sözleri",
+    "side": "web",
+    "restart": false,
+    "enabled": true,
+    "description": "LRCLIB ve YouTube Music'ten zaman damgalı sözleri getirir, satır satır akıtır; satıra tıklayınca oraya atlar.",
+    "options": [
+      {
+        "key": "preferYtm",
+        "label": "Önce YouTube Music'in kendi senkron sözlerini dene",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "showTimeCodes",
+        "label": "Zaman kodlarını göster",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "lineEffect",
+        "label": "Satır efekti",
+        "type": "select",
+        "default": "fade",
+        "options": [
+          {
+            "value": "fade",
+            "label": "Solma"
+          },
+          {
+            "value": "scale",
+            "label": "Büyütme"
+          },
+          {
+            "value": "none",
+            "label": "Yok"
+          }
+        ]
+      },
+      {
+        "key": "offset",
+        "label": "Zaman kayması (ms)",
+        "type": "range",
+        "default": 0,
+        "min": -3000,
+        "max": 3000,
+        "step": 100
+      }
+    ]
+  },
+  {
+    "id": "lyrics-genius",
+    "name": "Genius sözleri",
+    "category": "Şarkı sözleri",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "YouTube Music'te sözü olmayan şarkılar için Genius'tan düz metin söz getirir.",
+    "options": [
+      {
+        "key": "romanize",
+        "label": "Mümkünse Latin harfli sürümü tercih et",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "album-color-theme",
+    "name": "Albüm rengi teması",
+    "category": "Görünüm",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Arayüz renklerini çalan şarkının albüm kapağına göre değiştirir.",
+    "options": [
+      {
+        "key": "intensity",
+        "label": "Yoğunluk",
+        "type": "range",
+        "default": 0.6,
+        "min": 0.1,
+        "max": 1,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "id": "ambient-mode",
+    "name": "Ambiyans modu",
+    "category": "Görünüm",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Videodan/kapaktan arka plana yumuşak bir ışık yayar.",
+    "options": [
+      {
+        "key": "blur",
+        "label": "Bulanıklık (px)",
+        "type": "range",
+        "default": 100,
+        "min": 20,
+        "max": 200,
+        "step": 5
+      },
+      {
+        "key": "opacity",
+        "label": "Opaklık",
+        "type": "range",
+        "default": 0.6,
+        "min": 0.1,
+        "max": 1,
+        "step": 0.05
+      },
+      {
+        "key": "size",
+        "label": "Boyut (%)",
+        "type": "range",
+        "default": 100,
+        "min": 50,
+        "max": 150,
+        "step": 5
+      },
+      {
+        "key": "fullscreen",
+        "label": "Tam ekranda da göster",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "blur-nav-bar",
+    "name": "Bulanık gezinme çubuğu",
+    "category": "Görünüm",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Üst gezinme çubuğunu yarı saydam ve bulanık yapar.",
+    "options": []
+  },
+  {
+    "id": "compact-sidebar",
+    "name": "Dar kenar çubuğu",
+    "category": "Görünüm",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Kenar çubuğunu her zaman dar modda tutar.",
+    "options": []
+  },
+  {
+    "id": "clock",
+    "name": "Saat",
+    "category": "Görünüm",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Gezinme çubuğuna saat ekler.",
+    "options": [
+      {
+        "key": "seconds",
+        "label": "Saniyeyi göster",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "hour12",
+        "label": "12 saat biçimi",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "navigation",
+    "name": "Geri / ileri okları",
+    "category": "Görünüm",
+    "side": "web",
+    "restart": false,
+    "enabled": true,
+    "description": "Tarayıcıdaki gibi geri/ileri oklarını arayüze ekler (Alt+← / Alt+→ da çalışır).",
+    "options": []
+  },
+  {
+    "id": "in-app-menu",
+    "name": "Uygulama içi menü",
+    "category": "Görünüm",
+    "side": "both",
+    "restart": true,
+    "enabled": false,
+    "description": "Windows başlık çubuğu yerine koyu, şık bir başlık çubuğu ve menü kullanır.",
+    "options": [
+      {
+        "key": "albumColor",
+        "label": "Albüm rengini kullan",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "transparent-player",
+    "name": "Saydam pencere",
+    "category": "Görünüm",
+    "side": "both",
+    "restart": true,
+    "enabled": false,
+    "description": "Pencereyi Windows Mica/Akrilik efektiyle saydam yapar.",
+    "options": [
+      {
+        "key": "effect",
+        "label": "Efekt",
+        "type": "select",
+        "default": "mica",
+        "options": [
+          {
+            "value": "mica",
+            "label": "Mica"
+          },
+          {
+            "value": "acrylic",
+            "label": "Akrilik"
+          },
+          {
+            "value": "tabbed",
+            "label": "Sekmeli Mica"
+          },
+          {
+            "value": "blur",
+            "label": "Bulanık"
+          }
+        ]
+      },
+      {
+        "key": "opacity",
+        "label": "Arayüz opaklığı",
+        "type": "range",
+        "default": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "id": "picture-in-picture",
+    "name": "Resim içinde resim",
+    "category": "Görünüm",
+    "side": "both",
+    "restart": false,
+    "enabled": true,
+    "description": "Her zaman üstte duran küçük bir oynatıcı penceresi (Ctrl+Alt+Shift+M).",
+    "options": [
+      {
+        "key": "alwaysOnTop",
+        "label": "Her zaman üstte",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "hotkey",
+        "label": "Kısayol",
+        "type": "shortcut",
+        "default": "CommandOrControl+Alt+Shift+M"
+      },
+      {
+        "key": "hideMain",
+        "label": "Açılınca ana pencereyi gizle",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "performance-improvement",
+    "name": "Performans iyileştirme",
+    "category": "Görünüm",
+    "side": "web",
+    "restart": false,
+    "enabled": false,
+    "description": "Animasyonları azaltır, görünmeyen öğelerin çizimini erteler, arka planda gereksiz işleri keser.",
+    "options": [
+      {
+        "key": "reduceAnimations",
+        "label": "Animasyonları azalt",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "lazyThumbs",
+        "label": "Görünmeyen öğelerin çizimini ertele",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "discord",
+    "name": "Discord'da göster",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "Ne dinlediğini Discord profilinde gösterir (Rich Presence).",
+    "options": [
+      {
+        "key": "clientId",
+        "label": "Discord uygulama ID'si",
+        "type": "text",
+        "default": "1177081335727267940",
+        "help": "Varsayılan kimlik hazır gelir, bir şey yapman gerekmez. İstersen kendi Discord uygulamanın kimliğini girebilirsin."
+      },
+      {
+        "key": "showPaused",
+        "label": "Duraklatınca da göster",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "showTime",
+        "label": "Kalan süreyi göster",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "showButtons",
+        "label": "\"Dinle\" düğmesini göster",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "clearAfter",
+        "label": "Duraklatınca temizleme süresi (dk, 0 = hemen)",
+        "type": "range",
+        "default": 0,
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "id": "scrobbler",
+    "name": "Scrobbler (Last.fm / ListenBrainz)",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "Dinlediğin şarkıları Last.fm ve/veya ListenBrainz'e kaydeder.",
+    "options": [
+      {
+        "key": "lastfmEnabled",
+        "label": "Last.fm",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "lastfmApiKey",
+        "label": "Last.fm API anahtarı",
+        "type": "text",
+        "default": "",
+        "help": "last.fm/api/account/create adresinden ücretsiz alınır."
+      },
+      {
+        "key": "lastfmSecret",
+        "label": "Last.fm paylaşılan gizli anahtar",
+        "type": "password",
+        "default": ""
+      },
+      {
+        "key": "lastfmConnect",
+        "label": "Last.fm hesabını bağla",
+        "type": "action",
+        "action": "lastfm-connect"
+      },
+      {
+        "key": "listenbrainzEnabled",
+        "label": "ListenBrainz",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "listenbrainzToken",
+        "label": "ListenBrainz kullanıcı jetonu",
+        "type": "password",
+        "default": ""
+      },
+      {
+        "key": "percent",
+        "label": "Kaydetmek için dinleme oranı (%)",
+        "type": "range",
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5
+      }
+    ]
+  },
+  {
+    "id": "notifications",
+    "name": "Bildirimler",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "Şarkı değiştiğinde Windows bildirimi gösterir.",
+    "options": [
+      {
+        "key": "onUnpause",
+        "label": "Devam ettirince de bildir",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "onlyWhenHidden",
+        "label": "Sadece pencere arka plandayken",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "api-server",
+    "name": "API sunucusu",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "Telefondan, Stream Deck'ten veya betiklerden kontrol için REST + WebSocket API (Pear ile uyumlu /api/v1).",
+    "options": [
+      {
+        "key": "hostname",
+        "label": "Dinlenecek adres",
+        "type": "select",
+        "default": "127.0.0.1",
+        "options": [
+          {
+            "value": "127.0.0.1",
+            "label": "Sadece bu bilgisayar"
+          },
+          {
+            "value": "0.0.0.0",
+            "label": "Yerel ağ"
+          }
+        ]
+      },
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": 26538,
+        "min": 1024,
+        "max": 65535
+      },
+      {
+        "key": "auth",
+        "label": "Kimlik doğrulama",
+        "type": "select",
+        "default": "ask",
+        "options": [
+          {
+            "value": "ask",
+            "label": "Yeni istemciler için onay sor"
+          },
+          {
+            "value": "none",
+            "label": "Yok (güvensiz)"
+          }
+        ]
+      },
+      {
+        "key": "revoke",
+        "label": "Bağlı istemcilerin erişimini kaldır",
+        "type": "action",
+        "action": "revoke-all"
+      }
+    ]
+  },
+  {
+    "id": "companion-server",
+    "name": "ytmdesktop uyumlu sunucu",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "ytmdesktop Companion Server API v1 (REST + Socket.IO + mDNS). ytmdesktop telefon uygulamaları, Stream Deck eklentileri ve diğer istemciler doğrudan bağlanır.",
+    "options": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": 9863,
+        "min": 1024,
+        "max": 65535
+      },
+      {
+        "key": "authorization",
+        "label": "Yeni bağlantı istekleri",
+        "type": "select",
+        "default": "ask",
+        "options": [
+          {
+            "value": "ask",
+            "label": "Onay sor"
+          },
+          {
+            "value": "off",
+            "label": "Kapalı"
+          }
+        ]
+      },
+      {
+        "key": "revoke",
+        "label": "Bağlı uygulamaların erişimini kaldır",
+        "type": "action",
+        "action": "revoke-all"
+      }
+    ]
+  },
+  {
+    "id": "music-together",
+    "name": "Birlikte dinle",
+    "category": "Entegrasyonlar",
+    "side": "both",
+    "restart": false,
+    "enabled": false,
+    "description": "Bir oda aç; bağlanan herkes senin çaldığın şarkıyı aynı anda dinlesin. İnternet modunda oda kodunu paylaşman yeterli. Misafirler sıraya şarkı önerebilir.",
+    "options": [
+      {
+        "key": "role",
+        "label": "Rol",
+        "type": "select",
+        "default": "off",
+        "options": [
+          {
+            "value": "off",
+            "label": "Kapalı"
+          },
+          {
+            "value": "host",
+            "label": "Oda sahibi"
+          },
+          {
+            "value": "guest",
+            "label": "Misafir"
+          }
+        ]
+      },
+      {
+        "key": "mode",
+        "label": "Bağlantı",
+        "type": "select",
+        "default": "internet",
+        "options": [
+          {
+            "value": "internet",
+            "label": "İnternet (oda kodu ile)"
+          },
+          {
+            "value": "lan",
+            "label": "Yerel ağ (IP adresi ile)"
+          }
+        ]
+      },
+      {
+        "key": "roomCode",
+        "label": "Oda kodu",
+        "type": "text",
+        "default": "",
+        "help": "Oda sahibiysen boş bırak, kod otomatik oluşur. Misafirsen sahibin verdiği kodu yaz."
+      },
+      {
+        "key": "port",
+        "label": "Oda portu (sahip)",
+        "type": "number",
+        "default": 26540,
+        "min": 1024,
+        "max": 65535
+      },
+      {
+        "key": "hostAddress",
+        "label": "Oda adresi (misafir, ör. 192.168.1.20:26540)",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "name",
+        "label": "Görünen ad",
+        "type": "text",
+        "default": "Dinleyici"
+      }
+    ]
+  },
+  {
+    "id": "tuna-obs",
+    "name": "Tuna (OBS)",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "OBS'in Tuna eklentisine çalan şarkı bilgisini gönderir (127.0.0.1:1608).",
+    "options": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": 1608,
+        "min": 1,
+        "max": 65535
+      }
+    ]
+  },
+  {
+    "id": "amuse",
+    "name": "Amuse",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "6K Labs Amuse \"şu an çalıyor\" yayın widget'ı için 9863 portunda bilgi sunar.",
+    "options": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": 9863,
+        "min": 1024,
+        "max": 65535
+      }
+    ]
+  },
+  {
+    "id": "lumiastream",
+    "name": "Lumia Stream",
+    "category": "Entegrasyonlar",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "description": "Lumia Stream'e şarkı değişimi ve oynat/duraklat olaylarını gönderir.",
+    "options": []
+  },
+  {
+    "id": "shortcuts",
+    "name": "Kısayollar ve medya tuşları",
+    "category": "Sistem",
+    "side": "native",
+    "restart": false,
+    "enabled": true,
+    "description": "Uygulama arka plandayken de çalışan genel kısayollar; Windows medya paneli ve klavye medya tuşları.",
+    "options": [
+      {
+        "key": "mediaControls",
+        "label": "Windows medya paneli ve medya tuşları",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "playPause",
+        "label": "Oynat / duraklat",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "next",
+        "label": "Sonraki",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "previous",
+        "label": "Önceki",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "like",
+        "label": "Beğen",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "dislike",
+        "label": "Beğenme",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "volumeUp",
+        "label": "Sesi aç",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "volumeDown",
+        "label": "Sesi kıs",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "mute",
+        "label": "Sessiz",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "shuffle",
+        "label": "Karıştır",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "repeat",
+        "label": "Tekrar modu",
+        "type": "shortcut",
+        "default": ""
+      },
+      {
+        "key": "showWindow",
+        "label": "Pencereyi göster / gizle",
+        "type": "shortcut",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "id": "taskbar-mediacontrol",
+    "name": "Görev çubuğu kontrolleri",
+    "category": "Sistem",
+    "side": "native",
+    "restart": false,
+    "enabled": true,
+    "description": "Görev çubuğu küçük resminde önceki/oynat/sonraki/beğen düğmeleri ve simgede şarkı ilerlemesi.",
+    "options": [
+      {
+        "key": "likeButtons",
+        "label": "Beğen / beğenme düğmeleri",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "progress",
+        "label": "Görev çubuğunda ilerleme",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "updater",
+    "name": "Güncelleyici",
+    "category": "Sistem",
+    "side": "native",
+    "restart": false,
+    "enabled": true,
+    "description": "Yeni sürüm çıktığında haber verir; tek tıkla (ya da otomatik) indirir, SHA-256 ile doğrular ve kurar.",
+    "options": [
+      {
+        "key": "checkOnStart",
+        "label": "Açılışta denetle",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "autoInstall",
+        "label": "Sormadan kur",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "key": "repo",
+        "label": "GitHub deposu",
+        "type": "text",
+        "default": "escompanystudio-base/ritim"
+      },
+      {
+        "key": "check",
+        "label": "Güncellemeleri şimdi denetle",
+        "type": "action",
+        "action": "update-check"
+      },
+      {
+        "key": "install",
+        "label": "Güncellemeyi kur",
+        "type": "action",
+        "action": "update-install"
+      }
+    ]
+  },
+  {
+    "id": "auth-proxy-adapter",
+    "name": "Kimlik doğrulamalı proxy",
+    "category": "Sistem",
+    "side": "native",
+    "restart": true,
+    "enabled": false,
+    "description": "Tüm trafiği kullanıcı adı/şifre isteyen bir SOCKS5 proxy üzerinden geçirir (yerel bir köprü kurar).",
+    "options": [
+      {
+        "key": "host",
+        "label": "Proxy sunucusu",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "port",
+        "label": "Proxy portu",
+        "type": "number",
+        "default": 1080,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "key": "username",
+        "label": "Kullanıcı adı",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "password",
+        "label": "Şifre",
+        "type": "password",
+        "default": ""
+      },
+      {
+        "key": "localPort",
+        "label": "Yerel köprü portu",
+        "type": "number",
+        "default": 4545,
+        "min": 1024,
+        "max": 65535
+      }
+    ]
+  },
+  {
+    "id": "touchbar",
+    "name": "TouchBar",
+    "category": "Sistem",
+    "side": "native",
+    "restart": false,
+    "enabled": false,
+    "platform": "macos",
+    "description": "MacBook TouchBar'ına oynatıcı kontrolleri ekler. Sadece macOS'ta çalışır.",
+    "options": []
+  },
+  {
+    "id": "downloader",
+    "name": "İndirici",
+    "category": "Araçlar",
+    "side": "both",
+    "restart": false,
+    "enabled": false,
+    "description": "Çalan şarkıyı veya bir listeyi MP3/Opus/M4A olarak indirir (yt-dlp kullanır).",
+    "options": [
+      {
+        "key": "folder",
+        "label": "İndirme klasörü (boş = Müzik klasörü)",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "format",
+        "label": "Biçim",
+        "type": "select",
+        "default": "mp3",
+        "options": [
+          {
+            "value": "mp3",
+            "label": "MP3"
+          },
+          {
+            "value": "opus",
+            "label": "Opus (kayıpsız kaynak)"
+          },
+          {
+            "value": "m4a",
+            "label": "M4A"
+          },
+          {
+            "value": "flac",
+            "label": "FLAC"
+          }
+        ]
+      },
+      {
+        "key": "ytdlpPath",
+        "label": "yt-dlp yolu (isteğe bağlı)",
+        "type": "text",
+        "default": "",
+        "help": "Boş bırakırsan yt-dlp, ffmpeg ve Deno ilk kullanımda resmi sürümlerinden otomatik indirilir ve SHA-256 ile doğrulanır."
+      },
+      {
+        "key": "embedThumbnail",
+        "label": "Kapağı dosyaya göm",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "key": "prepare",
+        "label": "Araçları şimdi hazırla",
+        "type": "action",
+        "action": "prepare-tools"
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-i18n"
+description = "Enables the get_i18n command without any pre-configured scope."
+commands.allow = ["get_i18n"]
+
+[[permission]]
+identifier = "deny-get-i18n"
+description = "Denies the get_i18n command without any pre-configured scope."
+commands.deny = ["get_i18n"]

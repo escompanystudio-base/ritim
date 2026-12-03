@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Ritim — Mini oynatıcı</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff;
+      font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none; }
+    .bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(40px) brightness(.45) saturate(1.4); transition: background-image .6s; }
+    .wrap { position: relative; height: 100%; display: flex; flex-direction: column; }
+    .bar { height: 30px; display: flex; justify-content: flex-end; align-items: center; padding: 0 4px; }
+    .bar button { width: 30px; height: 26px; border: 0; background: none; color: #ddd; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .bar button:hover { background: rgba(255,255,255,.15); }
+    .art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 18px; }
+    .art img { max-width: 100%; max-height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,.6); }
+    .meta { padding: 10px 18px 0; text-align: center; }
+    .t { font-size: 15px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .a { color: #c8c8d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prog { display: flex; align-items: center; gap: 8px; padding: 8px 16px 0; font-size: 11px; color: #bbb; font-variant-numeric: tabular-nums; }
+    .track { flex: 1; height: 4px; background: rgba(255,255,255,.2); border-radius: 4px; position: relative; cursor: pointer; }
+    .track i { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; border-radius: 4px; }
+    .ctl { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 8px 0 14px; }
+    .ctl button { border: 0; background: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+    .ctl button:hover { background: rgba(255,255,255,.14); }
+    .ctl button.big { width: 52px; height: 52px; background: #fff; color: #000; }
+    .ctl button.big:hover { background: #e8e8e8; }
+    .ctl svg { width: 22px; height: 22px; fill: currentColor; }
+    .ctl button.on { color: #ff6b7a; }
+    .compact .art, .compact .meta .a { display: none; }
+    body:not(:hover) .bar button { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <div class="wrap">
+    <div class="bar" data-tauri-drag-region>
+      <button id="main" title="Ana pencere">⤢</button>
+      <button id="close" title="Kapat">✕</button>
+    </div>
+    <div class="art" data-tauri-drag-region><img id="img" alt="" /></div>
+    <div class="meta"><div class="t" id="title">Bir şey çalmıyor</div><div class="a" id="artist"></div></div>
+    <div class="prog"><span id="cur">0:00</span><div class="track" id="track"><i id="fill"></i></div><span id="dur">0:00</span></div>
+    <div class="ctl">
+      <button id="dislike" title="Beğenme"><svg viewBox="0 0 24 24"><path d="M15 3H6c-.8 0-1.5.5-1.8 1.2l-3 7.1c-.1.2-.2.5-.2.7v2c0 1.1.9 2 2 2h6.3l-1 4.6v.3c0 .4.2.8.4 1.1L9.8 23l6.6-6.6c.4-.4.6-.9.6-1.4V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg></button>
+      <button id="prev" title="Önceki"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button id="play" class="big" title="Oynat/Duraklat"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button id="next" title="Sonraki"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <button id="like" title="Beğen"><svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L14.2 1 7.6 7.6C7.2 8 7 8.5 7 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg></button>
+    </div>
+  </div>
+  <script>
+    const { invoke } = window.__TAURI__.core;
+    const { listen } = window.__TAURI__.event;
+    const $ = (id) => document.getElementById(id);
+    const cmd = (c, arg) => invoke('player_command', { cmd: c, arg: arg ?? null });
+    const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    let st = {};
+    let DICT = {};
+    const t = (s) => DICT[s] || s;
+    invoke('get_i18n').then((r) => {
+      DICT = r.dict || {};
+      document.querySelectorAll('[title]').forEach((e) => (e.title = t(e.title)));
+      document.title = t(document.title);
+      paint(st);
+    });
+    let base = { t: 0, at: 0 };
+    function paint(s) {
+      st = s || {};
+      $('title').textContent = st.title || t('Bir şey çalmıyor');
+      $('artist').textContent = [st.artist, st.album].filter(Boolean).join(' • ');
+      if (st.imageUrl && $('img').src !== st.imageUrl) { $('img').src = st.imageUrl; $('bg').style.backgroundImage = `url("${st.imageUrl}")`; }
+      $('playIcon').setAttribute('d', st.isPaused || !st.hasSong ? 'M8 5v14l11-7z' : 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+      $('like').classList.toggle('on', st.likeStatus === 'LIKE');
+      $('dislike').classList.toggle('on', st.likeStatus === 'DISLIKE');
+      base = { t: st.elapsed || 0, at: performance.now() };
+      tick();
+    }
+    function tick() {
+      const t = st.isPaused ? base.t : base.t + (performance.now() - base.at) / 1000;
+      const d = st.duration || 0;
+      $('cur').textContent = fmt(Math.min(t, d || t));
+      $('dur').textContent = fmt(d);
+      $('fill').style.width = d ? Math.min(100, (t / d) * 100) + '%' : '0';
+    }
+    setInterval(tick, 250);
+    $('play').onclick = () => cmd('playPause');
+    $('next').onclick = () => cmd('next');
+    $('prev').onclick = () => cmd('previous');
+    $('like').onclick = () => cmd('like');
+    $('dislike').onclick = () => cmd('dislike');
+    $('close').onclick = () => invoke('window_action', { action: 'mini' });
+    $('main').onclick = () => invoke('window_action', { action: 'show-main' });
+    $('track').onclick = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      if (st.duration) cmd('seek', ((e.clientX - r.left) / r.width) * st.duration);
+    };
+    window.addEventListener('wheel', (e) => cmd('volumeStep', e.deltaY < 0 ? 2 : -2));
+    window.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); cmd('playPause'); } });
+    new ResizeObserver(() => document.body.classList.toggle('compact', window.innerHeight < 260)).observe(document.body);
+    invoke('get_player_state').then(paint);
+    listen('player-state', (e) => paint(e.payload.state));
+  </script>
+</body>
+</html>

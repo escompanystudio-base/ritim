@@ -1,0 +1,34 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Yerel pencereler (ayarlar, mini oynatıcı) ve music.youtube.com için IPC izni",
+  "windows": ["main", "settings", "miniplayer"],
+  "remote": {
+    "urls": ["https://music.youtube.com/*", "https://music.youtube.com"]
+  },
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "notification:default",
+    "dialog:default",
+    "opener:default",
+    "allow-player-update",
+    "allow-page-response",
+    "allow-nav-update",
+    "allow-get-catalog",
+    "allow-get-config",
+    "allow-get-player-state",
+    "allow-set-plugin",
+    "allow-set-general",
+    "allow-plugin-action",
+    "allow-player-command",
+    "allow-window-action",
+    "allow-fetch-text",
+    "allow-download",
+    "allow-open-external",
+    "allow-together-status",
+    "allow-together-suggest",
+    "allow-get-i18n",
+    "allow-audio-url"
+  ]
+}

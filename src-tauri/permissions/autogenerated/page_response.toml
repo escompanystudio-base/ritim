@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-page-response"
+description = "Enables the page_response command without any pre-configured scope."
+commands.allow = ["page_response"]
+
+[[permission]]
+identifier = "deny-page-response"
+description = "Denies the page_response command without any pre-configured scope."
+commands.deny = ["page_response"]
