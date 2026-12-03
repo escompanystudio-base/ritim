@@ -9,6 +9,10 @@ entegrasyon özelliklerini tek uygulamada toplar. Arayüz Türkçe ve İngilizce
   kozmetik filtre ve sızan reklamlar için 16x hızlandırıcı.
 - Tüm eklentiler **Ayarlar** penceresinden (`Ctrl+,`) açılıp kapatılır; çoğu yeniden başlatma gerektirmez.
 
+<p align="center">
+  <img src="docs/screenshots/demo.gif" width="760" alt="Ritim: YouTube Music Keşfet sayfası, yeni çıkanlar, ruh halleri ve trendler">
+</p>
+
 ## Çalıştırma
 
 Gerekenler: Rust (1.80+), Windows 10/11 (WebView2 çalışma zamanı Windows 11'de hazır gelir).
